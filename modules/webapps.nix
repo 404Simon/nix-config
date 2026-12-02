@@ -66,5 +66,9 @@ in
       name = "ChatGPT";
       url = "https://chatgpt.com/";
     })
+    (mkWebApp {
+      name = "LLM";
+      url = "https://llm.404simon.de/";
+    })
   ];
 }
