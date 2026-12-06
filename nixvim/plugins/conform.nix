@@ -36,8 +36,7 @@ in
     pint
     pkgs.stylua
     pkgs.prettier
-    pkgs.black
-    pkgs.isort
+    pkgs.ruff
     pkgs.nixpkgs-fmt
     pkgs.yamlfmt
     pkgs.google-java-format
@@ -70,8 +69,8 @@ in
         php = [ "pint" ];
         tex = [ "tex-fmt" ];
         python = [
-          "isort"
-          "black"
+          "ruff_fix"
+          "ruff_format"
         ];
         nix = [ "nixpkgs_fmt" ];
         javascript = [ "prettier" ];
