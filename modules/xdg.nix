@@ -1,6 +1,25 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
+  home.packages = [
+    (pkgs.makeDesktopItem {
+      name = "ladybird";
+      desktopName = "Ladybird";
+      comment = "Ladybird browser (local build)";
+      exec = "/home/simon/dev/ladybird/Build/release/bin/ladybird %U";
+      icon = "/home/simon/dev/ladybird/UI/Icons/ladybird.png";
+      categories = [
+        "Network"
+        "WebBrowser"
+      ];
+      mimeTypes = [
+        "text/html"
+        "x-scheme-handler/http"
+        "x-scheme-handler/https"
+      ];
+    })
+  ];
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
