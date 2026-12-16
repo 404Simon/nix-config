@@ -37,6 +37,7 @@
       fluffychat
       ncdu
       mise
+      elan
       lazysql
       lazydocker
       nixfmt-rfc-style # Nix formatter for nil LSP
@@ -82,6 +83,9 @@
       # Gaming
       moonlight-qt
 
+      # Music
+      rsgain
+
       # Photography
       kdePackages.gwenview
       rawtherapee
@@ -106,8 +110,8 @@
       gimp
       bun
       signal-desktop
-      chiaki-ng
       scc # lines of code loc counter
       discord
+      fluxer-bin
     ]);
 }

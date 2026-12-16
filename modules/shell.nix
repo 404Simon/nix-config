@@ -201,6 +201,8 @@ in
           opencode --agent anki "$@"
       }
 
+      source ~/dev/yalla-cli/shell/yalla.zsh
+
       # Laravel completions
       eval $(laravel completion)
 
@@ -214,6 +216,8 @@ in
     shellAliases = {
       t = "tmux a || tmux";
       y = "yazi";
+      a = "yalla";
+      ypwd = "pwd | wl-copy";
       g = "lazygit";
       ls = "eza --color=always --icons=always";
       pp = "pnpm";
@@ -230,7 +234,7 @@ in
 
       lyrics = "${scriptsDir}/lyric_search.py";
       plz = "${scriptsDir}/plz.sh";
-      jo = "cd /home/simon/dev/OpenAuditOwl-Home";
+      jo = "eval \"$(${scriptsDir}/homenavigator.sh)\"";
       napari = "~/dev/VesSkel/.venv/bin/napari";
       r = "rmpc";
       eternal = "eternal-current";

@@ -70,5 +70,17 @@ in
       name = "LLM";
       url = "https://llm.404simon.de/";
     })
+    (mkWebApp {
+      name = "eBay";
+      url = "https://ebay.de/";
+    })
+    (mkWebApp {
+      name = "Grafana";
+      url = "https://mon.404simon.de/";
+    })
+    (mkWebApp {
+      name = "T3 Code";
+      url = "http://localhost:3773/";
+    })
   ];
 }
