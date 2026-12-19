@@ -153,7 +153,6 @@ in
         "$superShift, a, exec, ${scriptsDir}/speaker_switch.sh"
         "$superShift, e, exec, ${scriptsDir}/emoji_picker.sh"
         "$mainMod, s, exec, ${scriptsDir}/song_picker.sh"
-        "$superShift, s, exec, ${pkgs.foot}/bin/foot --title=rmpc-snapshot -e ${scriptsDir}/rmpc_snapshot.sh"
         "$superShift, r, exec, ${pkgs.foot}/bin/foot --title=rmpc-float -e rmpc"
         "$mainMod, r, exec, playerctl play-pause"
         "$superShift, p, exec, ${scriptsDir}/playlist_selection.sh"
@@ -218,11 +217,6 @@ in
         "float, title:^(rmpc-float)$"
         "center, title:^(rmpc-float)$"
         "size 80% 80%, title:^(rmpc-float)$"
-
-        # rmpc snapshot picker
-        "float, title:^(rmpc-snapshot)$"
-        "center, title:^(rmpc-snapshot)$"
-        "size 70% 80%, title:^(rmpc-snapshot)$"
 
         # Workspace assignments
         "workspace 1, class:^(zen)$"

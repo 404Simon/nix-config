@@ -189,18 +189,6 @@ in
         fi
       }
 
-      function anki() {
-          if ! pgrep anki > /dev/null; then
-              hyprctl dispatch exec "[workspace 8] anki"
-          fi
-          for i in $(seq 1 30); do
-              ss -tln 2>/dev/null | grep -q :3141 && break
-              echo "waiting for Anki MCP server..."
-              sleep 1
-          done
-          opencode --agent anki "$@"
-      }
-
       source ~/dev/yalla-cli/shell/yalla.zsh
 
       # Laravel completions
@@ -250,7 +238,6 @@ in
       bib = "hyprctl keyword monitor DP-2,2560x1440@74.99,0x0,1";
 
       timer = "${scriptsDir}/timer.sh";
-      nh = "${scriptsDir}/notif_history.py";
     };
   };
 

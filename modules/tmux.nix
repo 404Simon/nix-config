@@ -62,9 +62,6 @@ in
       set -g renumber-windows on
       bind C-l send-keys 'C-l'
 
-      # Tmux sessionizer
-      bind-key f run-shell "tmux neww ${scriptsDir}/tmux-sessionizer.sh"
-
       # ============================================================================
       # Theme Configuration (Dracula)
       # ============================================================================
