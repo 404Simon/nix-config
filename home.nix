@@ -13,6 +13,7 @@
     ./modules/hyprland.nix
     ./modules/rumdl.nix
     ./modules/opencode.nix
+    ./modules/agents.nix
     ./modules/mpd.nix
     ./modules/emoji-picker.nix
     ./modules/rmpc.nix
