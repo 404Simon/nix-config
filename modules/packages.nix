@@ -113,5 +113,13 @@
       scc # lines of code loc counter
       discord
       fluxer-bin
+      rea
+      ghidra
+      jdk25
     ]);
+
+  home.sessionVariables = {
+    GHIDRA_INSTALL_DIR = "${pkgs-unstable.ghidra}/lib/ghidra";
+    JAVA_HOME = "${pkgs-unstable.jdk25}";
+  };
 }

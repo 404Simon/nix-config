@@ -65,6 +65,7 @@ in
         "$terminal"
         "vesktop"
         "thunderbird"
+        "t3 --no-browser"
       ];
 
       general = {

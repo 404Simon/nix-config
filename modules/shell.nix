@@ -234,6 +234,7 @@ in
       shutdown = "pangolin down; systemctl poweroff";
       reboot = "pangolin down; systemctl reboot";
       dnd = "if [ \"$(makoctl mode)\" = \"do-not-disturb\" ]; then makoctl mode -s default; else makoctl mode -s do-not-disturb; fi";
+      awake = "if systemctl --user is-active -q hypridle; then systemctl --user stop hypridle && echo 'awake: on'; else systemctl --user start hypridle && echo 'awake: off'; fi";
       luft = "${scriptsDir}/airpods.sh";
       bib = "hyprctl keyword monitor DP-2,2560x1440@74.99,0x0,1";
 
@@ -269,6 +270,7 @@ in
     "$HOME/.cargo/bin"
     "$HOME/.composer/vendor/bin"
     "$HOME/.config/composer/vendor/bin"
+    "$HOME/.local/share/pnpm"
     scriptsDir
   ];
 
