@@ -1,12 +1,18 @@
-{ config, ... }:
+{ config, lib, ... }:
 
 let
-  rules = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/resources/agents/AGENTS.md";
+  link =
+    path:
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/resources/${path}";
+  rules = link "agents/AGENTS.md";
+  skills = lib.mapAttrs' (
+    name: _: lib.nameValuePair ".claude/skills/${name}" { source = link "ai/skills/${name}"; }
+  ) (builtins.readDir ../resources/ai/skills);
 in
 {
   xdg.configFile."opencode/AGENTS.md".source = rules;
 
-  home.file = {
+  home.file = skills // {
     ".claude/AGENTS.md".source = rules;
     ".claude/CLAUDE.md" = {
       text = ''

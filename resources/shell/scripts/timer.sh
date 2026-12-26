@@ -7,9 +7,9 @@ PLAY="/usr/share/sounds/freedesktop/stereo/complete.oga"
 case "$1" in
   work)
     minutes="${2:-25}"
-    rmpc play
+    mukke play
     systemd-run --user --on-active="${minutes}m" --unit="work-timer-$$" --quiet --collect \
-      bash -c "rmpc pause; env $ENV notify-send -i '$ICON' 'Work Timer is up! Take a Break 😊' 'Santa 🎅🏼'; paplay '$PLAY' 2>/dev/null; paplay '$PLAY' 2>/dev/null"
+      bash -c "mukke pause; env $ENV notify-send -i '$ICON' 'Work Timer is up! Take a Break 😊' 'Santa 🎅🏼'; paplay '$PLAY' 2>/dev/null; paplay '$PLAY' 2>/dev/null"
     ;;
   list)
     output=$(systemctl --user list-timers 2>/dev/null | grep -E '(NEXT|timer-|work-timer-|break-timer-)')

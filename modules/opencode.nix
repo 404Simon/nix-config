@@ -86,7 +86,7 @@ in
 {
   xdg.configFile = {
     "opencode/skills".source =
-      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/resources/opencode/skills";
+      config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/nix-config/resources/ai/skills";
 
     "opencode/opencode.json".source = (pkgs-unstable.formats.json { }).generate "opencode.json" (
       {

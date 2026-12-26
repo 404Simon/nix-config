@@ -154,8 +154,8 @@ in
         "$superShift, a, exec, ${scriptsDir}/speaker_switch.sh"
         "$superShift, e, exec, ${scriptsDir}/emoji_picker.sh"
         "$mainMod, s, exec, ${scriptsDir}/song_picker.sh"
-        "$superShift, r, exec, ${pkgs.foot}/bin/foot --title=rmpc-float -e rmpc"
-        "$mainMod, r, exec, playerctl play-pause"
+        "$superShift, r, exec, mukke-desktop"
+        "$mainMod, r, exec, mukke toggle"
         "$superShift, p, exec, ${scriptsDir}/playlist_selection.sh"
         "$mainMod, p, exec, hyprpicker -a"
 
@@ -201,10 +201,10 @@ in
       ];
 
       bindl = [
-        ", XF86AudioNext, exec, playerctl next"
-        ", XF86AudioPause, exec, playerctl play-pause"
-        ", XF86AudioPlay, exec, playerctl play-pause"
-        ", XF86AudioPrev, exec, playerctl previous"
+        ", XF86AudioNext, exec, mukke next"
+        ", XF86AudioPause, exec, mukke toggle"
+        ", XF86AudioPlay, exec, mukke toggle"
+        ", XF86AudioPrev, exec, mukke previous"
       ];
 
       bindm = [
@@ -214,10 +214,10 @@ in
 
       # Window rules (old syntax - converted)
       windowrulev2 = [
-        # rmpc floating window
-        "float, title:^(rmpc-float)$"
-        "center, title:^(rmpc-float)$"
-        "size 80% 80%, title:^(rmpc-float)$"
+        # mukke floating window
+        "float, class:^(mukke)$"
+        "center, class:^(mukke)$"
+        "size 80% 80%, class:^(mukke)$"
 
         # Workspace assignments
         "workspace 1, class:^(zen)$"

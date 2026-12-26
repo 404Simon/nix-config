@@ -20,6 +20,8 @@
     };
 
     pdf-extract-cli.url = "github:404Simon/pdf-extract-cli";
+
+    mukke.url = "git+file:///home/simon/dev/mukke";
   };
 
   outputs =
@@ -30,6 +32,7 @@
       nixvim,
       typst-preview,
       pdf-extract-cli,
+      mukke,
       ...
     }:
     let
@@ -53,6 +56,7 @@
         extraSpecialArgs = {
           inherit nixpkgs pkgs-unstable nixvim typst-preview;
           pdf-extract = pdf-extract-cli.packages.${system}.default;
+          mukke = mukke.packages.${system}.default;
         };
 
         modules = [
