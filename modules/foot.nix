@@ -8,8 +8,10 @@
       main = {
         font = "JetBrains Mono Nerd Font Mono:size=12";
       };
-      colors = {
+      bell.system = "no";
+      colors-dark = {
         alpha = 0.9;
+        blur = true;
         foreground = "c0caf5";
         background = "1a1b26";
 

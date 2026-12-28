@@ -29,7 +29,7 @@
       "x-scheme-handler/about" = "org.qutebrowser.qutebrowser.desktop";
       "x-scheme-handler/unknown" = "org.qutebrowser.qutebrowser.desktop";
 
-      "x-scheme-handler/discord" = "vesktop.desktop";
+      "x-scheme-handler/discord" = "discord.desktop";
 
       "x-scheme-handler/mailto" = "thunderbird.desktop";
 

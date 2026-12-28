@@ -102,6 +102,10 @@ in
       # Pane border colors
       set -g pane-border-style "fg=#44475a"
       set -g pane-active-border-style "fg=#bd93f9"
+
+      # Popup colors
+      set -g popup-style default
+      set -g popup-border-style default
     '';
   };
 }

@@ -3,10 +3,6 @@
 , ...
 }:
 
-let
-  scriptsDir = "${config.home.homeDirectory}/nix-config/resources/shell/scripts";
-in
-
 # needed to change exec path in /usr/share/wayland-sessions/hyprland.desktop to nix managed hyprland binary
 
 {
@@ -15,225 +11,10 @@ in
 
   wayland.windowManager.hyprland = {
     enable = true;
+    configType = "lua";
     xwayland.enable = true;
     systemd.enable = true;
-
-    settings = {
-      monitor = [
-        "eDP-1,preferred,0x1440,1.0"
-        "DP-3,2560x1440@74.97,0x0,1"
-        "DP-4,2560x1440@74.97,0x0,1"
-        "DP-2,1920x1200@60,0x0,1"
-        ",1920x1080,auto,1,mirror,eDP-1"
-      ];
-
-      input = {
-        kb_layout = "de";
-        kb_variant = "nodeadkeys";
-        kb_options = "ctrl:nocaps";
-        numlock_by_default = true;
-        repeat_delay = 180;
-        repeat_rate = 50;
-        follow_mouse = 1;
-        sensitivity = 0;
-
-        touchpad = {
-          natural_scroll = true;
-          scroll_factor = 0.5;
-          drag_lock = false;
-        };
-      };
-
-      env = [
-        "XCURSOR_SIZE,24"
-        "HYPRCURSOR_SIZE,24"
-      ];
-
-      # "$terminal" =
-      #   "env GTK_IM_MODULE=ibus XMODIFIERS=@im=ibus ${pkgs.ghostty}/bin/ghostty --gtk-single-instance=true";
-      "$terminal" = "${pkgs.foot}/bin/foot -e sh -c 'tmux a || tmux'";
-      "$browser" = "qutebrowser";
-      "$fileManager" = "dolphin";
-      "$menu" = "sirula";
-      "$mainMod" = "SUPER";
-      "$superShift" = "SUPER_SHIFT";
-
-      exec-once = [
-        # "ironbar & nm-applet"
-        "librepods --hide"
-        "$browser"
-        "$terminal"
-        "vesktop"
-        "thunderbird"
-        "t3 --no-browser"
-      ];
-
-      general = {
-        gaps_in = 0;
-        gaps_out = 0;
-        border_size = 0;
-        resize_on_border = false;
-        allow_tearing = false;
-        layout = "dwindle";
-      };
-
-      decoration = {
-        rounding = 0;
-        active_opacity = 1.0;
-        inactive_opacity = 1.0;
-
-        shadow = {
-          enabled = false;
-        };
-
-        blur = {
-          enabled = true;
-          size = 3;
-          passes = 1;
-          vibrancy = 0.1696;
-        };
-      };
-
-      animations = {
-        enabled = false;
-      };
-
-      dwindle = {
-        pseudotile = true;
-        preserve_split = true;
-      };
-
-      master = {
-        new_status = "master";
-      };
-
-      misc = {
-        force_default_wallpaper = 0;
-        disable_hyprland_logo = true;
-        vfr = true;
-      };
-
-      ecosystem = {
-        no_update_news = true;
-      };
-
-      bind = [
-        "$mainMod, E, exec, $fileManager"
-        "$mainMod, space, exec, $menu"
-
-        "$mainMod, A, exec, w=$(hyprctl activeworkspace | head -n1 | grep -o 'ID [0-9]' | cut -d' ' -f2); if [ \"$w\" = \"1\" ]; then $browser; elif [ \"$w\" = \"2\" ]; then $terminal; elif [ \"$w\" = \"4\" ]; then vivaldi; elif [ \"$w\" = \"7\" ]; then thunderbird; elif [ \"$w\" = \"8\" ]; then spotify; elif [ \"$w\" = \"9\" ]; then vesktop; fi"
-        "$mainMod, J, exec, sioyek --new-window"
-        "$superShift, J, exec, sioyek --new-window"
-        "$mainMod, k, exec, keepassxc"
-
-        # Window management
-        "$mainMod, Q, killactive,"
-        "$superShift, F, togglefloating,"
-        "$mainMod, F, fullscreen,"
-        "$mainMod, N, layoutmsg, togglesplit"
-
-        "$mainMod, B, exec, ironbar bar top toggle-visible"
-        "$mainMod, W, exec, systemctl --user start wallpaper.service"
-        "$mainMod, V, exec, cliphist list | wofi --dmenu | cliphist decode | wl-copy"
-
-        # Lock/suspend
-        "$mainMod, L, exec, systemctl suspend"
-        "$superShift, l, exec, hyprlock"
-
-        # External display management
-        "$mainMod, F1, exec, current=$(brightnessctl g); if [ \"$current\" -gt 0 ]; then brightnessctl s 0; else brightnessctl s 19200; fi"
-        "$mainMod, F2, exec, MON=DP-3; MODELINE=\"2560x1440@74.97,0x0,1\"; if hyprctl monitors | grep -q \"$MON\"; then for ws in $(hyprctl workspaces | grep -oP 'workspace ID \\K[0-9]+'); do hyprctl dispatch moveworkspacetomonitor \"$ws eDP-1\"; done; hyprctl keyword monitor \"$MON,disable\"; else hyprctl keyword monitor \"$MON,$MODELINE\"; current=$(hyprctl activeworkspace | grep -oP 'workspace ID \\K[0-9]+'); hyprctl dispatch workspace 10; hyprctl dispatch moveworkspacetomonitor 10 DP-3; hyprctl dispatch workspace $current; for ws in $(hyprctl workspaces | grep -oP 'workspace ID \\K[0-9]'); do hyprctl dispatch moveworkspacetomonitor \"$ws eDP-1\"; done; fi"
-        "$mainMod, F3, exec, ${scriptsDir}/monitor_workspace_switcher.sh"
-
-        # Screenshots
-        ", PRINT, exec, hyprshot -m window -m active"
-        "shift, PRINT, exec, hyprshot -m region"
-        "ctrl, PRINT, exec, hyprshot -m region"
-
-        # Audio
-        "$superShift, a, exec, ${scriptsDir}/speaker_switch.sh"
-        "$superShift, e, exec, ${scriptsDir}/emoji_picker.sh"
-        "$mainMod, s, exec, ${scriptsDir}/song_picker.sh"
-        "$superShift, r, exec, mukke-desktop"
-        "$mainMod, r, exec, mukke toggle"
-        "$superShift, p, exec, ${scriptsDir}/playlist_selection.sh"
-        "$mainMod, p, exec, hyprpicker -a"
-
-        # Vim navigation
-        "$mainMod, h, movefocus, l"
-        "$mainMod, l, movefocus, r"
-        "$mainMod, k, movefocus, u"
-        "$mainMod, j, movefocus, d"
-
-        # Workspace switching
-        "$mainMod, 1, workspace, 1"
-        "$mainMod, 2, workspace, 2"
-        "$mainMod, 3, workspace, 3"
-        "$mainMod, 4, workspace, 4"
-        "$mainMod, 5, workspace, 5"
-        "$mainMod, 6, workspace, 6"
-        "$mainMod, 7, workspace, 7"
-        "$mainMod, 8, workspace, 8"
-        "$mainMod, 9, workspace, 9"
-        "$mainMod, 0, workspace, 10"
-
-        # Move to workspace
-        "$mainMod SHIFT, 1, movetoworkspace, 1"
-        "$mainMod SHIFT, 2, movetoworkspace, 2"
-        "$mainMod SHIFT, 3, movetoworkspace, 3"
-        "$mainMod SHIFT, 4, movetoworkspace, 4"
-        "$mainMod SHIFT, 5, movetoworkspace, 5"
-        "$mainMod SHIFT, 6, movetoworkspace, 6"
-        "$mainMod SHIFT, 7, movetoworkspace, 7"
-        "$mainMod SHIFT, 8, movetoworkspace, 8"
-        "$mainMod SHIFT, 9, movetoworkspace, 9"
-        "$mainMod SHIFT, 0, movetoworkspace, 10"
-      ];
-
-      bindel = [
-        ",XF86AudioRaiseVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%+"
-        ",XF86AudioLowerVolume, exec, wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"
-        ",XF86AudioMute, exec, wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
-        ",XF86AudioMicMute, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-        ",XF86MonBrightnessUp, exec, brightnessctl s 5%+"
-        ",XF86MonBrightnessDown, exec, brightnessctl s 5%-"
-        ",KP_Delete, exec, wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"
-      ];
-
-      bindl = [
-        ", XF86AudioNext, exec, mukke next"
-        ", XF86AudioPause, exec, mukke toggle"
-        ", XF86AudioPlay, exec, mukke toggle"
-        ", XF86AudioPrev, exec, mukke previous"
-      ];
-
-      bindm = [
-        "$mainMod, mouse:272, movewindow"
-        "$mainMod, mouse:273, resizewindow"
-      ];
-
-      # Window rules (old syntax - converted)
-      windowrulev2 = [
-        # mukke floating window
-        "float, class:^(mukke)$"
-        "center, class:^(mukke)$"
-        "size 80% 80%, class:^(mukke)$"
-
-        # Workspace assignments
-        "workspace 1, class:^(zen)$"
-        "workspace 1, class:^(org.qutebrowser.qutebrowser)$"
-        "workspace 4, class:^(Vivaldi-stable)$"
-        "workspace 7, class:^(org.mozilla.Thunderbird)$"
-        "workspace 8, class:^(Spotify)$"
-        "workspace 9, class:^(vesktop)$"
-        "workspace 3, title:^(.*Sweet Home 3D)$"
-        "tile, title:^(.*Sweet Home 3D)$"
-
-        # Minecraft
-        "workspace 4, class:^(Minecraft|Nomi-CEu).*$"
-        "tile, class:^(Minecraft|Nomi-CEu).*$"
-      ];
-    };
+    extraConfig = builtins.readFile ../resources/hypr/hyprland.lua;
   };
 
   home.packages = with pkgs; [
@@ -259,7 +40,7 @@ in
       general = {
         lock_cmd = "pidof hyprlock || hyprlock";
         before_sleep_cmd = "loginctl lock-session";
-        after_sleep_cmd = "hyprctl dispatch dpms on";
+        after_sleep_cmd = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
       };
 
       listener = [
@@ -274,8 +55,8 @@ in
         }
         {
           timeout = 350;
-          on-timeout = "hyprctl dispatch dpms off";
-          on-resume = "hyprctl dispatch dpms on";
+          on-timeout = "hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
+          on-resume = "hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
         }
         # Uncomment to enable suspend after 420 seconds (7 minutes)
         # {
@@ -405,6 +186,7 @@ in
   # the cliphist picker". This also keeps the clipboard after the source
   # app is closed.
   services.wl-clip-persist.enable = true;
+  systemd.user.packages = [ config.services.mako.package ];
   services.mako = {
     enable = true;
     settings = {

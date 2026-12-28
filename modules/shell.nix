@@ -199,7 +199,6 @@ in
       dnd = "if [ \"$(makoctl mode)\" = \"do-not-disturb\" ]; then makoctl mode -s default; else makoctl mode -s do-not-disturb; fi";
       awake = "if systemctl --user is-active -q hypridle; then systemctl --user stop hypridle && echo 'awake: on'; else systemctl --user start hypridle && echo 'awake: off'; fi";
       luft = "${scriptsDir}/airpods.sh";
-      bib = "hyprctl keyword monitor DP-2,2560x1440@74.99,0x0,1";
 
       timer = "${scriptsDir}/timer.sh";
     };
@@ -241,11 +240,11 @@ in
     enable = true;
     enableZshIntegration = true;
 
-    changeDirWidgetCommand = "fd --type=d --hidden --strip-cwd-prefix --exclude .git";
-    fileWidgetCommand = "fd --hidden --strip-cwd-prefix --exclude .git";
+    changeDirWidget.command = "fd --type=d --hidden --strip-cwd-prefix --exclude .git";
+    fileWidget.command = "fd --hidden --strip-cwd-prefix --exclude .git";
 
-    changeDirWidgetOptions = [ "--preview 'eza --tree --color=always {}'" ];
-    fileWidgetOptions = [ "--preview 'bat --color=always {}'" ];
+    changeDirWidget.options = [ "--preview 'eza --tree --color=always {}'" ];
+    fileWidget.options = [ "--preview 'bat --color=always {}'" ];
   };
 
   programs.zoxide = {

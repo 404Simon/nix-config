@@ -26,7 +26,10 @@
     ./modules/webapps.nix
   ];
 
-  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config = {
+    allowUnfree = true;
+    permittedInsecurePackages = [ "firefox-esr-140-bin-unwrapped-140.17.0esr" ];
+  };
 
   targets.genericLinux.enable = true;
 

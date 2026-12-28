@@ -40,9 +40,8 @@
       elan
       lazysql
       lazydocker
-      nixfmt-rfc-style # Nix formatter for nil LSP
+      nixfmt # Nix formatter for nil LSP
       nil # Nix LSP server
-      nodejs
       go
       uv
       apptainer
@@ -54,7 +53,6 @@
       keepassxc
       zapzap
       obs-studio
-      radicle-node
       wl-clipboard-rs
 
       chess-tui
@@ -62,7 +60,7 @@
       # Uni
       eduvpn-client
       networkmanager-openvpn
-      texlive.combined.scheme-full
+      texliveFull
       pandoc
       typst
       plantuml
@@ -78,7 +76,7 @@
       calcure
       newsboat
       socat
-      sweethome3d.application
+      sweethome3d
 
       # Gaming
       moonlight-qt
@@ -109,6 +107,7 @@
       yt-dlp
       gimp
       bun
+      nodejs
       signal-desktop
       scc # lines of code loc counter
       discord
