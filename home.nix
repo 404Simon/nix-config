@@ -16,6 +16,8 @@
     ./modules/agents.nix
     ./modules/emoji-picker.nix
     ./modules/mukke.nix
+    ./modules/hytte.nix
+    ./modules/better-mic.nix
     ./modules/mpv.nix
     ./modules/qutebrowser.nix
     ./modules/xdg.nix

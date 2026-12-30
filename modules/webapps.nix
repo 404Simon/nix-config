@@ -82,9 +82,5 @@ in
       name = "T3 Code";
       url = "http://localhost:3773/";
     })
-    (mkWebApp {
-      name = "Hytte";
-      url = "https://hytte.5imon.de";
-    })
   ];
 }

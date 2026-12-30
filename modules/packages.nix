@@ -112,7 +112,7 @@
       scc # lines of code loc counter
       discord
       fluxer-bin
-      (rea.override { nodejs = nodejs_24; })
+      rea
       ghidra
       jdk25
     ]);

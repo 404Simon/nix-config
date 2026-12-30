@@ -22,6 +22,10 @@
     pdf-extract-cli.url = "github:404Simon/pdf-extract-cli";
 
     mukke.url = "git+file:///home/simon/dev/mukke";
+
+    better-mic.url = "git+file:///home/simon/dev/better-mic";
+
+    hytte.url = "github:404Simon/hytte";
   };
 
   outputs =
@@ -33,6 +37,8 @@
       typst-preview,
       pdf-extract-cli,
       mukke,
+      better-mic,
+      hytte,
       ...
     }:
     let
@@ -54,9 +60,16 @@
         inherit pkgs;
 
         extraSpecialArgs = {
-          inherit nixpkgs pkgs-unstable nixvim typst-preview;
+          inherit
+            nixpkgs
+            pkgs-unstable
+            nixvim
+            typst-preview
+            better-mic
+            ;
           pdf-extract = pdf-extract-cli.packages.${system}.default;
           mukke = mukke.packages.${system}.default;
+          hytte = hytte.packages.${system}.default;
         };
 
         modules = [
