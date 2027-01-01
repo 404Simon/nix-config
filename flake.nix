@@ -21,11 +21,17 @@
 
     pdf-extract-cli.url = "github:404Simon/pdf-extract-cli";
 
-    mukke.url = "git+file:///home/simon/dev/mukke";
+    mukke = {
+      url = "github:404Simon/mukke";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
 
     better-mic.url = "git+file:///home/simon/dev/better-mic";
 
-    hytte.url = "github:404Simon/hytte";
+    hytte = {
+      url = "github:404Simon/hytte";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -66,10 +72,10 @@
             nixvim
             typst-preview
             better-mic
+            mukke
+            hytte
             ;
           pdf-extract = pdf-extract-cli.packages.${system}.default;
-          mukke = mukke.packages.${system}.default;
-          hytte = hytte.packages.${system}.default;
         };
 
         modules = [

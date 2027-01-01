@@ -82,5 +82,9 @@ in
       name = "T3 Code";
       url = "http://localhost:3773/";
     })
+    (mkWebApp {
+      name = "Wegzoll";
+      url = "https://wegzoll.404simon.de/";
+    })
   ];
 }
